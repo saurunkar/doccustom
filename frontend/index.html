@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Customizer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📜 Certificate Customizer</h1>
+            <p>Upload a PDF template, customize fields, and download your personalized certificate</p>
+        </header>
+
+        <!-- Main 3-Panel Layout -->
+        <div class="main-panels">
+            <!-- RIGHT PANEL: Upload Document -->
+            <div class="panel panel-upload">
+                <div class="panel-header">
+                    <h2>1. Upload Template</h2>
+                </div>
+                <div class="panel-content">
+                    <div id="upload-area" class="upload-area">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag & drop PDF here or click to browse</p>
+                        <input type="file" id="file-input" accept=".pdf" hidden>
+                        <button id="browse-btn" class="btn btn-primary">Browse Files</button>
+                    </div>
+                    
+                    <div id="upload-status" class="upload-status hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing PDF...</p>
+                    </div>
+                    
+                    <div id="template-info" class="template-info hidden">
+                        <h3>Template Info</h3>
+                        <p><strong>Pages:</strong> <span id="page-count">-</span></p>
+                        <p><strong>Fields Detected:</strong> <span id="field-count">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MIDDLE PANEL: JSON Editor -->
+            <div class="panel panel-editor">
+                <div class="panel-header">
+                    <h2>2. Edit Fields</h2>
+                </div>
+                <div class="panel-content">
+                    <div id="editor-placeholder" class="editor-placeholder">
+                        <p>Upload a PDF template to start editing</p>
+                    </div>
+                    
+                    <div id="editor-container" class="editor-container hidden">
+                        <div id="fields-editor"></div>
+                        <div class="editor-actions">
+                            <button id="update-preview-btn" class="btn btn-secondary" disabled>Update Preview</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEFT PANEL: Preview & Download -->
+            <div class="panel panel-preview">
+                <div class="panel-header">
+                    <h2>3. Preview & Download</h2>
+                </div>
+                <div class="panel-content">
+                    <div id="preview-placeholder" class="preview-placeholder">
+                        <p>Preview will appear here</p>
+                    </div>
+                    
+                    <div id="preview-container" class="preview-container hidden">
+                        <img id="preview-image" src="" alt="Preview">
+                    </div>
+                    
+                    <div class="download-actions">
+                        <button id="download-btn" class="btn btn-success" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/preview.js"></script>
+    
+    <script>
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Certificate Customizer loaded');
+        });
+    </script>
+</body>
+</html>
